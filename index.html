@@ -2,120 +2,202 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculator</title>
+<title>Pro Calculator</title>
 
 <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+/* Background Gradient */
 body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background: #222;
-  font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
 }
 
+/* Glass Container */
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+/* Calculator */
 .calculator {
-  background: #333;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 0 30px rgba(0,255,255,0.2);
+    width: 320px;
 }
 
-#display {
-  width: 100%;
-  height: 50px;
-  font-size: 22px;
-  margin-bottom: 10px;
-  padding: 5px;
-  border: none;
-  outline: none;
-  text-align: right;
-  border-radius: 5px;
+/* Display */
+.display {
+    color: #fff;
+    text-align: right;
+    padding: 20px;
+    font-size: 2.5rem;
+    min-height: 70px;
+    word-wrap: break-word;
 }
 
+/* Buttons Grid */
 .buttons {
-  display: grid;
-  grid-template-columns: repeat(4, 60px);
-  gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
 }
 
+/* Button Base */
 button {
-  height: 50px;
-  font-size: 18px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+    height: 65px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-button:hover {
-  opacity: 0.8;
+/* Neon Effects */
+.dark {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    box-shadow: 0 0 10px rgba(0,255,255,0.3);
 }
 
-.operator {
-  background: orange;
-  color: white;
+.dark:hover {
+    box-shadow: 0 0 20px cyan;
 }
 
-.equal {
-  background: green;
-  color: white;
-  grid-column: span 2;
+.gray {
+    background: rgba(200,200,200,0.3);
+    color: black;
 }
 
-.clear {
-  background: red;
-  color: white;
+.orange {
+    background: #ff9500;
+    color: white;
+    box-shadow: 0 0 10px orange;
 }
+
+.orange:hover {
+    box-shadow: 0 0 20px orange;
+}
+
+/* Zero button */
+.zero {
+    grid-column: span 2;
+    border-radius: 35px;
+    text-align: left;
+    padding-left: 25px;
+}
+
+/* History Panel */
+.history {
+    width: 200px;
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 15px;
+    color: white;
+    overflow-y: auto;
+    max-height: 400px;
+    box-shadow: 0 0 30px rgba(255,0,255,0.2);
+}
+
+.history h3 {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.history-item {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9rem;
+}
+
 </style>
-
 </head>
+
 <body>
 
-<div class="calculator">
-  <input type="text" id="display" disabled>
+<div class="container">
 
-  <div class="buttons">
-    <button onclick="clearDisplay()" class="clear">C</button>
-    <button onclick="appendValue('/') " class="operator">/</button>
-    <button onclick="appendValue('*')" class="operator">*</button>
-    <button onclick="appendValue('-')" class="operator">-</button>
+    <!-- Calculator -->
+    <div class="calculator">
+        <div id="display" class="display">0</div>
 
-    <button onclick="appendValue('7')">7</button>
-    <button onclick="appendValue('8')">8</button>
-    <button onclick="appendValue('9')">9</button>
-    <button onclick="appendValue('+')" class="operator">+</button>
+        <div class="buttons">
+            <button class="gray" onclick="clearDisplay()">AC</button>
+            <button class="gray" onclick="append('%')">%</button>
+            <button class="gray" onclick="append('/')">÷</button>
+            <button class="orange" onclick="append('*')">×</button>
 
-    <button onclick="appendValue('4')">4</button>
-    <button onclick="appendValue('5')">5</button>
-    <button onclick="appendValue('6')">6</button>
+            <button class="dark" onclick="append('7')">7</button>
+            <button class="dark" onclick="append('8')">8</button>
+            <button class="dark" onclick="append('9')">9</button>
+            <button class="orange" onclick="append('-')">−</button>
 
-    <button onclick="appendValue('1')">1</button>
-    <button onclick="appendValue('2')">2</button>
-    <button onclick="appendValue('3')">3</button>
+            <button class="dark" onclick="append('4')">4</button>
+            <button class="dark" onclick="append('5')">5</button>
+            <button class="dark" onclick="append('6')">6</button>
+            <button class="orange" onclick="append('+')">+</button>
 
-    <button onclick="appendValue('0')">0</button>
-    <button onclick="appendValue('.')">.</button>
+            <button class="dark" onclick="append('1')">1</button>
+            <button class="dark" onclick="append('2')">2</button>
+            <button class="dark" onclick="append('3')">3</button>
+            <button class="orange" onclick="calculate()">=</button>
 
-    <button onclick="calculate()" class="equal">=</button>
-  </div>
+            <button class="dark zero" onclick="append('0')">0</button>
+            <button class="dark" onclick="append('.')">.</button>
+        </div>
+    </div>
+
+    <!-- History Panel -->
+    <div class="history">
+        <h3>History</h3>
+        <div id="historyList"></div>
+    </div>
+
 </div>
 
 <script>
-function appendValue(value) {
-  document.getElementById("display").value += value;
+let display = document.getElementById("display");
+let historyList = document.getElementById("historyList");
+
+function append(value) {
+    if (display.innerText === "0") {
+        display.innerText = value;
+    } else {
+        display.innerText += value;
+    }
 }
 
 function clearDisplay() {
-  document.getElementById("display").value = "";
+    display.innerText = "0";
 }
 
 function calculate() {
-  try {
-    document.getElementById("display").value = eval(document.getElementById("display").value);
-  } catch {
-    alert("Invalid Input");
-  }
+    try {
+        let expression = display.innerText;
+        let result = eval(expression);
+
+        // Add to history
+        let item = document.createElement("div");
+        item.classList.add("history-item");
+        item.innerText = expression + " = " + result;
+        historyList.prepend(item);
+
+        display.innerText = result;
+    } catch {
+        display.innerText = "Error";
+    }
 }
 </script>
 
